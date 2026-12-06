@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Catálogo de servicios{% endblock %}
+
+{% block content %}
+<div class="section-head">
+    <div>
+        <h1>Catálogo de servicios</h1>
+        <p class="meta" style="margin-bottom:0;">Cada servicio calcula automáticamente el tiempo necesario en nuestra
+            agenda.</p>
+    </div>
+</div>
+<div class="grid" style="margin-top: 1.4rem;">
+    {% for s in lista %}
+    {% set nombre_s = s.nombre | lower %}
+    {% if 'acrílic' in nombre_s or 'acrilic' in nombre_s or 'esculpid' in nombre_s %}
+    {% set img_s = 'img/servicios/unas-acrilicas.jpg' %}
+    {% elif 'pedicur' in nombre_s or 'spa' in nombre_s %}
+    {% set img_s = 'img/servicios/pedicura-spa.jpg' %}
+    {% else %}
+    {% set img_s = 'img/servicios/manicura-semipermanente.jpg' %}
+    {% endif %}
+    <div class="card">
+        <div class="card-img-wrap">
+            <img src="{{ url_for('static', filename=img_s) }}" alt="{{ s.nombre }}">
+        </div>
+        <div class="card-body">
+            <span class="card-badge">⏱ {{ s.duracion_minutos }} minutos</span>
+            <h3>{{ s.nombre }}</h3>
+            <p class="meta">{{ s.descripcion or "" }}</p>
+            <div class="card-footer">
+                <span class="price">${{ "{:,.0f}".format(s.precio) }}</span>
+                <a class="btn" href="{{ url_for('agendar', servicio_id=s.id) }}">Agendar cita</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Agendar cita{% endblock %}
+
+{% block content %}
+<div class="form-box">
+    <h1>Agendar tu cita</h1>
+    <p class="form-sub">Elige tu servicio, el día y la hora que prefieras en Carol By Nails.</p>
+    <form method="POST">
+        <div class="field">
+            <label>Servicio</label>
+            <select name="servicio_id" required>
+                <option value="">-- Elige un servicio --</option>
+                {% for s in lista_servicios %}
+                <option value="{{ s.id }}" {% if servicio_pre==s.id %}selected{% endif %}>
+                    {{ s.nombre }} ({{ s.duracion_minutos }} min · ${{ "{:,.0f}".format(s.precio) }})
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="field">
+            <label>Fecha</label>
+            <input type="date" id="fecha_cita" name="fecha" required>
+        </div>
+        <div class="field">
+            <label>Hora disponible</label>
+            <select name="hora" required>
+                <option value="">-- Elige una hora --</option>
+                <option value="09:00">09:00 AM</option>
+                <option value="10:00">10:00 AM</option>
+                <option value="11:00">11:00 AM</option>
+                <option value="12:00">12:00 PM</option>
+                <option value="14:00">02:00 PM</option>
+                <option value="15:00">03:00 PM</option>
+                <option value="16:00">04:00 PM</option>
+                <option value="17:00">05:00 PM</option>
+            </select>
+        </div>
+        <div class="field">
+            <label>Notas o referencia de diseño (opcional)</label>
+            <textarea name="notas" rows="3"
+                placeholder="Ej. Tonos nude, almendra corta, retiro de semipermanente..."></textarea>
+        </div>
+        <button class="btn" type="submit" style="width:100%;">Confirmar solicitud de cita</button>
+    </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/agenda.js') }}"></script>
+{% endblock %}

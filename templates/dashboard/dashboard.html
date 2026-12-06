@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}Panel admin{% endblock %}
+
+{% block content %}
+<div class="section-head">
+    <h1>Panel administrativo · Carol By Nails</h1>
+</div>
+
+<div class="table-wrap">
+    <h2 style="margin-bottom: 0.9rem;">Citas agendadas</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Fecha</th>
+                <th>Hora</th>
+                <th>Cliente</th>
+                <th>Teléfono</th>
+                <th>Servicio</th>
+                <th>Estado</th>
+                <th>Actualizar</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for c in todas_citas %}
+            <tr>
+                <td>{{ c.fecha }}</td>
+                <td>{{ c.hora }}</td>
+                <td><strong>{{ c.cliente_nombre }}</strong></td>
+                <td>{{ c.cliente_telefono }}</td>
+                <td>{{ c.servicio_nombre }} ({{ c.duracion_minutos }} min)</td>
+                <td><span class="status status-{{ c.estado }}">{{ c.estado }}</span></td>
+                <td>
+                    <form method="POST" class="inline">
+                        <input type="hidden" name="accion" value="estado_cita">
+                        <input type="hidden" name="cita_id" value="{{ c.id }}">
+                        <select name="estado">
+                            <option value="pendiente" {% if c.estado=='pendiente' %}selected{% endif %}>pendiente
+                            </option>
+                            <option value="confirmada" {% if c.estado=='confirmada' %}selected{% endif %}>confirmada
+                            </option>
+                            <option value="completada" {% if c.estado=='completada' %}selected{% endif %}>completada
+                            </option>
+                            <option value="cancelada" {% if c.estado=='cancelada' %}selected{% endif %}>cancelada
+                            </option>
+                        </select>
+                        <button class="btn" type="submit" style="padding: 0.45rem 0.9rem;">Guardar</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="7">No hay citas registradas.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="two-cols">
+    <div class="form-box">
+        <h2>Agregar servicio</h2>
+        <p class="form-sub">Añade un nuevo tratamiento al catálogo.</p>
+        <form method="POST">
+            <input type="hidden" name="accion" value="nuevo_servicio">
+            <div class="field"><label>Nombre</label><input type="text" name="nombre" required></div>
+            <div class="field"><label>Precio</label><input type="number" step="0.01" name="precio" required></div>
+            <div class="field"><label>Duración (min)</label><input type="number" name="duracion_minutos" value="60"
+                    required></div>
+            <div class="field"><label>Descripción</label><textarea name="descripcion" rows="2"></textarea></div>
+            <button class="btn" type="submit" style="width:100%;">Guardar servicio</button>
+        </form>
+    </div>
+
+    <div class="form-box">
+        <h2>Agregar producto</h2>
+        <p class="form-sub">Añade un artículo de cuidado al catálogo.</p>
+        <form method="POST">
+            <input type="hidden" name="accion" value="nuevo_producto">
+            <div class="field"><label>Nombre</label><input type="text" name="nombre" required></div>
+            <div class="field"><label>Precio</label><input type="number" step="0.01" name="precio" required></div>
+            <div class="field"><label>Stock</label><input type="number" name="stock" value="10" required></div>
+            <div class="field"><label>Descripción</label><textarea name="descripcion" rows="2"></textarea></div>
+            <button class="btn" type="submit" style="width:100%;">Guardar producto</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

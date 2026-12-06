@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Registrarse{% endblock %}
+
+{% block content %}
+<div class="form-box">
+    <h1>Crear cuenta</h1>
+    <p class="form-sub">Regístrate para reservar y gestionar tus citas en Carol By Nails.</p>
+    <form method="POST">
+        <div class="field"><label>Nombre completo</label><input type="text" name="nombre" placeholder="Ej. Camila Gómez"
+                required></div>
+        <div class="field"><label>Teléfono / WhatsApp</label><input type="text" name="telefono"
+                placeholder="Ej. 300 123 4567" required></div>
+        <div class="field"><label>Correo electrónico</label><input type="email" name="email" placeholder="tu@correo.com"
+                required></div>
+        <div class="field"><label>Contraseña</label><input type="password" name="password"
+                placeholder="Mínimo 6 caracteres" required></div>
+        <button class="btn" type="submit" style="width:100%;">Registrarme</button>
+    </form>
+</div>
+{% endblock %}

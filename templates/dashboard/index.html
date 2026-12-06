@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block titulo %}Panel administrativo · Carol By Nails{% endblock %}
+
+{% block contenido %}
+<section class="seccion">
+    <h1>Panel administrativo · Carol By Nails</h1>
+
+    <div class="grid-cards stats-grid">
+        <article class="card">
+            <h3>Citas totales</h3>
+            <p class="stat-number">{{ resumen.total_citas }}</p>
+        </article>
+        <article class="card">
+            <h3>Citas pendientes</h3>
+            <p class="stat-number">{{ resumen.pendientes }}</p>
+        </article>
+        <article class="card">
+            <h3>Citas confirmadas</h3>
+            <p class="stat-number">{{ resumen.confirmadas }}</p>
+        </article>
+        <article class="card">
+            <h3>Servicios / Productos</h3>
+            <p class="stat-number">{{ resumen.total_servicios }} / {{ resumen.total_productos }}</p>
+        </article>
+    </div>
+
+    <div class="hero-actions">
+        <a href="{{ url_for('dashboard.gestionar_citas') }}" class="btn-primary">Gestionar citas</a>
+        <a href="{{ url_for('dashboard.inventario') }}" class="btn-secondary">Administrar servicios y productos</a>
+    </div>
+</section>
+{% endblock %}

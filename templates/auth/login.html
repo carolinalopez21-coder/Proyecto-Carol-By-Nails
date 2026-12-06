@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Iniciar sesión{% endblock %}
+
+{% block content %}
+<div class="form-box">
+    <h1>Iniciar sesión</h1>
+    <p class="form-sub">Ingresa con tu correo para agendar o ver tus citas.</p>
+    <form method="POST">
+        <div class="field"><label>Correo electrónico</label><input type="email" name="email" required></div>
+        <div class="field"><label>Contraseña</label><input type="password" name="password" required></div>
+        <button class="btn" type="submit" style="width:100%;">Ingresar</button>
+    </form>
+</div>
+{% endblock %}

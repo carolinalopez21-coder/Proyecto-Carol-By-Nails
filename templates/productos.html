@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Catálogo de productos{% endblock %}
+
+{% block content %}
+<div class="section-head">
+    <div>
+        <h1>Catálogo de productos</h1>
+        <p class="meta" style="margin-bottom:0;">Artículos de hidratación y mantenimiento disponibles en nuestro
+            estudio.</p>
+    </div>
+</div>
+<div class="grid" style="margin-top: 1.4rem;">
+    {% for p in lista %}
+    {% set nombre_p = p.nombre | lower %}
+    {% if 'kit' in nombre_p or 'lima' in nombre_p or 'crema' in nombre_p %}
+    {% set img_p = 'img/productos/kit-cuidado.jpg' %}
+    {% else %}
+    {% set img_p = 'img/productos/aceite-cuticulas.jpg' %}
+    {% endif %}
+    <div class="card">
+        <div class="card-img-wrap">
+            <img src="{{ url_for('static', filename=img_p) }}" alt="{{ p.nombre }}">
+        </div>
+        <div class="card-body">
+            <span class="card-badge">Disponibles: {{ p.stock }}</span>
+            <h3>{{ p.nombre }}</h3>
+            <p class="meta">{{ p.descripcion or "" }}</p>
+            <div class="card-footer">
+                <span class="price">${{ "{:,.0f}".format(p.precio) }}</span>
+            </div>
+            <form method="POST" action="{{ url_for('agregar_al_carrito', producto_id=p.id) }}"
+                style="display: flex; gap: 0.5rem; align-items: center; margin-top: 0.75rem;">
+                <input type="number" name="cantidad" value="1" min="1"
+                    max="{{ p.stock if p.stock and p.stock > 0 else 99 }}" style="width: 70px; padding: 0.4rem;">
+                <button type="submit" class="btn btn-primary">Agregar al carrito</button>
+            </form>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

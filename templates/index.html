@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}Inicio{% endblock %}
+
+{% block content %}
+<section class="hero-banner">
+    <div>
+        <span class="hero-tag">Nail Art & Spa Studio</span>
+        <h1>Tus manos hablan por ti en Carol By Nails</h1>
+        <p>Reserva tu cita para manicura semipermanente, uñas acrílicas esculpidas y pedicura spa, o descubre nuestros
+            productos de cuidado diario.</p>
+        <div class="actions">
+            <a class="btn" href="{{ url_for('agendar') }}">Reservar mi cita</a>
+            <a class="btn-sec" href="{{ url_for('servicios') }}">Ver servicios</a>
+            <a class="btn-sec" href="{{ url_for('productos') }}">Ver productos</a>
+        </div>
+    </div>
+    <div class="hero-media">
+        <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1200&q=80"
+            alt="Manicura editorial Carol By Nails">
+    </div>
+</section>
+
+<div class="section-head">
+    <h2>Servicios destacados</h2>
+    <a href="{{ url_for('servicios') }}">Ver todos los servicios →</a>
+</div>
+<div class="grid" style="margin-bottom: 3rem;">
+    {% for s in servicios_dest %}
+    {% set nombre_s = s.nombre | lower %}
+    {% if 'acrílic' in nombre_s or 'acrilic' in nombre_s or 'esculpid' in nombre_s %}
+    {% set img_url = 'https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=900&q=80' %}
+    {% elif 'pedicur' in nombre_s or 'spa' in nombre_s %}
+    {% set img_url =
+    'https://b4490285.smushcdn.com/4490285/wp-content/uploads/2026/05/Spa-Pedicure.png?lossy=2&strip=1&webp=1' %}
+    {% else %}
+    {% set img_url = 'https://images.unsplash.com/photo-1607779097040-26e80aa78e66?auto=format&fit=crop&w=900&q=80' %}
+    {% endif %}
+    <div class="card">
+        <div class="card-img-wrap">
+            <img src="{{ img_url }}" alt="{{ s.nombre }}">
+        </div>
+        <div class="card-body">
+            <span class="card-badge">⏱ {{ s.duracion_minutos }} min</span>
+            <h3>{{ s.nombre }}</h3>
+            <p class="meta">{{ s.descripcion or "Tratamiento profesional con acabados de alta duración." }}</p>
+            <div class="card-footer">
+                <span class="price">${{ "{:,.0f}".format(s.precio) }}</span>
+                <a class="btn" href="{{ url_for('agendar', servicio_id=s.id) }}">Agendar</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="section-head">
+    <h2>Productos de cuidado</h2>
+    <a href="{{ url_for('productos') }}">Explorar catálogo →</a>
+</div>
+<div class="grid">
+    {% for p in productos_dest %}
+    {% set nombre_p = p.nombre | lower %}
+    {% if 'kit' in nombre_p or 'lima' in nombre_p or 'crema' in nombre_p %}
+    {% set img_p_url =
+    'https://aurorastore.co.za/cdn/shop/files/ProfessionalManicurePedicureNailToolsKit-12Tools_Box.jpg?v=1747901745&width=1445'
+    %}
+    {% else %}
+    {% set img_p_url =
+    'https://okdiario.com/img/2023/08/26/los-mejores-aceites-esenciales-con-los-que-podra-cuidar-de-tus-cuticulas.jpg'
+    %}
+    {% endif %}
+    <div class="card">
+        <div class="card-img-wrap">
+            <img src="{{ img_p_url }}" alt="{{ p.nombre }}">
+        </div>
+        <div class="card-body">
+            <span class="card-badge">Stock: {{ p.stock }} disponibles</span>
+            <h3>{{ p.nombre }}</h3>
+            <p class="meta">{{ p.descripcion or "Producto seleccionado para mantener tus uñas saludables." }}</p>
+            <div class="card-footer">
+                <span class="price">${{ "{:,.0f}".format(p.precio) }}</span>
+                <a class="btn-sec" href="{{ url_for('productos') }}">Ver más</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

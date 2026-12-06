@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Carrito de compras{% endblock %}
+
+{% block content %}
+<div class="section-head">
+    <div>
+        <h1>Tu carrito de compras</h1>
+        <p class="meta" style="margin-bottom:0;">Revisa los productos agregados antes de continuar.</p>
+    </div>
+    <div>
+        <a class="btn" href="{{ url_for('productos') }}">Seguir comprando</a>
+    </div>
+</div>
+
+{% if items %}
+<div style="margin-top: 1.4rem; overflow-x: auto;">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Producto</th>
+                <th>Precio unitario</th>
+                <th>Cantidad</th>
+                <th>Subtotal</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td><strong>{{ item.nombre }}</strong></td>
+                <td>${{ "{:,.0f}".format(item.precio) }}</td>
+                <td>
+                    <form method="POST" action="{{ url_for('actualizar_carrito', producto_id=item.id) }}"
+                        style="display: flex; gap: 0.4rem; align-items: center;">
+                        <input type="number" name="cantidad" value="{{ item.cantidad }}" min="0"
+                            max="{{ item.stock if item.stock and item.stock > 0 else 99 }}"
+                            style="width: 70px; padding: 0.35rem;">
+                        <button type="submit" class="btn">Actualizar</button>
+                    </form>
+                </td>
+                <td><strong>${{ "{:,.0f}".format(item.subtotal) }}</strong></td>
+                <td>
+                    <form method="POST" action="{{ url_for('eliminar_del_carrito', producto_id=item.id) }}">
+                        <button type="submit" class="btn">Quitar</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div
+    style="margin-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+    <form method="POST" action="{{ url_for('vaciar_carrito') }}">
+        <button type="submit" class="btn">Vaciar carrito</button>
+    </form>
+    <div>
+        <h3>Total: ${{ "{:,.0f}".format(total) }} ({{ total_cantidad }} {% if total_cantidad == 1 %}artículo{% else
+            %}artículos{% endif %})</h3>
+    </div>
+</div>
+{% else %}
+<div class="card" style="margin-top: 1.4rem; padding: 2rem; text-align: center;">
+    <p class="meta">Tu carrito está vacío por ahora.</p>
+    <a class="btn" href="{{ url_for('productos') }}" style="margin-top: 0.75rem; display: inline-block;">Ver
+        productos</a>
+</div>
+{% endif %}
+{% endblock %}

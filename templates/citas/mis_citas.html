@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Mis citas{% endblock %}
+
+{% block content %}
+<div class="section-head">
+    <h1>Mis citas</h1>
+    <a class="btn" href="{{ url_for('agendar') }}">Nueva cita</a>
+</div>
+<div class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Fecha</th>
+                <th>Hora</th>
+                <th>Servicio</th>
+                <th>Duración</th>
+                <th>Precio</th>
+                <th>Estado</th>
+                <th>Notas</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for c in citas_usuario %}
+            <tr>
+                <td>{{ c.fecha }}</td>
+                <td>{{ c.hora }}</td>
+                <td><strong>{{ c.servicio_nombre }}</strong></td>
+                <td>{{ c.duracion_minutos }} min</td>
+                <td>${{ "{:,.0f}".format(c.precio) }}</td>
+                <td><span class="status status-{{ c.estado }}">{{ c.estado }}</span></td>
+                <td>{{ c.notas or "-" }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="7">Aún no tienes citas reservadas.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
